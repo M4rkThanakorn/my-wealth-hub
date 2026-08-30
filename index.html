@@ -2,154 +2,155 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Wealth & Income-Expense Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Wealth Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Kanit', sans-serif; -webkit-tap-highlight-color: transparent; }
-  </style>
+  <style> body { font-family: 'Kanit', sans-serif; } </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen pb-16">
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-12">
 
-  <!-- Header -->
-  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 sticky top-0 z-50 flex justify-between items-center">
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">฿</div>
-      <div>
-        <h1 class="text-base font-semibold text-slate-100 leading-tight">Wealth & Cashflow</h1>
-        <p class="text-[10px] text-slate-400">การเงิน & รายรับ-รายจ่าย</p>
+  <!-- HEADER -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">฿</div>
+        <h1 class="text-base font-semibold text-slate-100 leading-tight">My Wealth Hub</h1>
       </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button onclick="togglePrivacy()" id="privacyBtn" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 text-xs">👁️</button>
-      <button onclick="resetData()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2.5 py-2 rounded-xl border border-slate-700">รีเซ็ต</button>
+      <div class="flex items-center gap-2">
+        <button onclick="togglePrivacy()" id="privacyBtn" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 text-xs transition">👁️ ซ่อน/แสดงตัวเลข</button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-md mx-auto p-4 space-y-4">
+  <main class="max-w-6xl mx-auto p-4 lg:p-6 space-y-6">
+    <!-- DASHBOARD STATS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-gradient-to-br from-slate-900 to-emerald-950/30 p-5 rounded-2xl border border-slate-800 shadow-xl">
+        <p class="text-xs text-slate-400">มูลค่าสินทรัพย์รวมทั้งหมด</p>
+        <div class="text-3xl font-bold text-emerald-400 mt-1 blur-target" id="totalNetWorth">฿0.00</div>
+      </div>
+      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl">
+        <p class="text-xs text-slate-400">พอร์ตลงทุน / เงินออม</p>
+        <div class="text-2xl font-bold text-slate-200 mt-1 blur-target" id="totalAssets">฿0.00</div>
+      </div>
+      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl">
+        <p class="text-xs text-slate-400">คงเหลือเดือนนี้</p>
+        <div class="text-2xl font-bold text-cyan-400 mt-1 blur-target" id="monthlyBalance">฿0.00</div>
+      </div>
+    </section>
 
-    <!-- Net Worth Summary -->
-    <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-5 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden">
-      <p class="text-xs text-slate-400">มูลค่าสินทรัพย์รวมทั้งหมด</p>
-      <div class="text-3xl font-bold text-emerald-400 mt-1 mb-4 tracking-tight blur-target" id="totalNetWorth">฿0</div>
+    <!-- MAIN CONTENT GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       
-      <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800/80 text-xs">
-        <div class="bg-slate-950/40 p-2.5 rounded-xl border border-slate-800/50">
-          <span class="text-slate-400 text-[11px]">พอร์ตลงทุน/เงินออม</span>
-          <p class="font-semibold text-slate-200 mt-0.5 blur-target" id="totalAssets">฿0</p>
+      <!-- CASHFLOW SECTION -->
+      <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-lg space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-sm font-semibold text-slate-300 uppercase flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> รายรับ - รายจ่ายประจำวัน
+          </h2>
+          <button onclick="exportCSV()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 transition">📥 Export CSV</button>
         </div>
-        <div class="bg-slate-950/40 p-2.5 rounded-xl border border-slate-800/50">
-          <span class="text-slate-400 text-[11px]">คงเหลือเดือนนี้</span>
-          <p class="font-semibold text-cyan-400 mt-0.5 blur-target" id="monthlyBalance">฿0</p>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <span class="text-slate-400">รายรับรวม</span>
+            <p class="font-semibold text-emerald-400 text-sm blur-target" id="totalIncome">฿0.00</p>
+          </div>
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <span class="text-slate-400">รายจ่ายรวม</span>
+            <p class="font-semibold text-rose-400 text-sm blur-target" id="totalExpense">฿0.00</p>
+          </div>
         </div>
+
+        <form onsubmit="addCashflow(event)" class="space-y-2 pt-2 border-t border-slate-800">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="cfType" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="expense">รายจ่าย (-)</option>
+              <option value="income">รายรับ (+)</option>
+            </select>
+            <select id="cfCategory" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="อาหาร">🍔 อาหาร/เครื่องดื่ม</option>
+              <option value="เดินทาง">🚗 เดินทาง/น้ำมัน</option>
+              <option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง/ส่วนตัว</option>
+              <option value="บิล">📄 บิล/ค่าน้ำไฟ</option>
+              <option value="เงินเดือน">💰 เงินเดือน/รายได้</option>
+              <option value="ลงทุน">📈 ลงทุน/ออมเงิน</option>
+              <option value="อื่นๆ">🌀 อื่นๆ</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="cfNote" placeholder="รายละเอียดรายการ" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+            <input type="number" step="0.01" id="cfAmount" placeholder="จำนวนเงิน (บาท)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          </div>
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-medium py-2 rounded-xl text-xs transition">+ บันทึกรายการ</button>
+        </form>
+
+        <div id="cashflowList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- ASSETS SECTION -->
+      <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-lg space-y-4">
+        <h2 class="text-sm font-semibold text-slate-300 uppercase flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> พอร์ตการลงทุน & สินทรัพย์
+        </h2>
+
+        <div class="w-44 h-44 mx-auto my-2">
+          <canvas id="portfolioChart"></canvas>
+        </div>
+
+        <div id="assetList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+
+        <form onsubmit="addAsset(event)" class="pt-2 border-t border-slate-800 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="assetName" placeholder="ชื่อสินทรัพย์ (เช่น หุ้น, กองทุน, ทอง)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <input type="number" step="0.01" id="assetValue" placeholder="มูลค่าปัจจุบัน (บาท)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-medium py-2 rounded-xl text-xs transition">+ เพิ่ม / อัปเดตสินทรัพย์</button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- BACKUP & RESTORE UTILITIES -->
+    <section class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div>
+        <h3 class="font-medium text-slate-300">จัดการข้อมูลสำรอง (Backup & Restore)</h3>
+        <p class="text-slate-500 text-[11px]">สำรองข้อมูลเก็บไว้เป็นไฟล์ หรือย้ายไปใช้บนเครื่องอื่น</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="exportJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 transition">💾 สำรองข้อมูล (Backup)</button>
+        <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 cursor-pointer transition">
+          📂 ดึงข้อมูลกลับ (Restore)
+          <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" class="hidden">
+        </label>
       </div>
     </section>
-
-    <!-- Daily Income & Expense Section -->
-    <section class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg space-y-3">
-      <h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-amber-400"></span> รายรับ - รายจ่ายประจำวัน
-      </h2>
-
-      <!-- Monthly Cashflow Card -->
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-          <span class="text-[10px] text-slate-400">รายรับรวมเดือนนี้</span>
-          <p class="font-semibold text-emerald-400 mt-0.5 blur-target" id="totalIncome">฿0</p>
-        </div>
-        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-          <span class="text-[10px] text-slate-400">รายจ่ายรวมเดือนนี้</span>
-          <p class="font-semibold text-rose-400 mt-0.5 blur-target" id="totalExpense">฿0</p>
-        </div>
-      </div>
-
-      <!-- Add Transaction Form -->
-      <form onsubmit="addCashflow(event)" class="space-y-2 pt-2 border-t border-slate-800">
-        <div class="grid grid-cols-2 gap-2">
-          <select id="cfType" class="bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
-            <option value="expense">รายจ่าย (-)</option>
-            <option value="income">รายรับ (+)</option>
-          </select>
-          <select id="cfCategory" class="bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
-            <option value="อาหาร">🍔 อาหาร/เครื่องดื่ม</option>
-            <option value="เดินทาง">เดินทาง/น้ำมัน</option>
-            <option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง/ส่วนตัว</option>
-            <option value="บิล">📄 ค่าน้ำไฟ/บิล/เน็ต</option>
-            <option value="เงินเดือน">💰 เงินเดือน/รายได้</option>
-            <option value="อื่นๆ">🌀 อื่นๆ</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <input type="text" id="cfNote" placeholder="รายละเอียด (เช่น ข้าวผัด)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
-          <input type="number" id="cfAmount" placeholder="จำนวนเงิน (฿)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
-        </div>
-        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-950 font-medium py-2 rounded-xl text-xs transition shadow-md">
-          + บันทึกรายการ
-        </button>
-      </form>
-
-      <!-- History List -->
-      <div id="cashflowList" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 pt-1"></div>
-    </section>
-
-    <!-- Investment Assets Section -->
-    <section class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg space-y-3">
-      <h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> พอร์ตการลงทุน & เงินออม
-      </h2>
-      <div class="w-32 h-32 mx-auto">
-        <canvas id="portfolioChart"></canvas>
-      </div>
-      <div id="assetList" class="space-y-2"></div>
-      <form onsubmit="addAsset(event)" class="pt-2 border-t border-slate-800 space-y-2">
-        <div class="grid grid-cols-2 gap-2">
-          <input type="text" id="assetName" placeholder="ชื่อสินทรัพย์ (เช่น หุ้น, ทอง)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-          <input type="number" id="assetValue" placeholder="มูลค่า (฿)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-        </div>
-        <button type="submit" class="w-full bg-emerald-500 text-slate-950 font-medium py-2 rounded-xl text-xs">+ อัปเดตสินทรัพย์</button>
-      </form>
-    </section>
-
   </main>
 
   <script>
-    let defaultAssets = [
-      { id: 1, name: 'หุ้น / ETF', value: 15000 },
-      { id: 2, name: 'เงินออม / ทองคำ', value: 5000 }
-    ];
-
-    let assets = JSON.parse(localStorage.getItem('wh_v4_assets')) || defaultAssets;
-    let cashflows = JSON.parse(localStorage.getItem('wh_v4_cashflows')) || [];
+    // State & Storage Initialization
+    let userData = JSON.parse(localStorage.getItem('myWealthData')) || { assets: [], cashflows: [] };
     let isPrivate = false;
     let chartInstance = null;
 
-    const formatTHB = (val) => new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', maximumFractionDigits: 0 }).format(val);
+    const formatTHB = (val) => new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val);
 
     function saveData() {
-      localStorage.setItem('wh_v4_assets', JSON.stringify(assets));
-      localStorage.setItem('wh_v4_cashflows', JSON.stringify(cashflows));
+      localStorage.setItem('myWealthData', JSON.stringify(userData));
       render();
-    }
-
-    function resetData() {
-      if (confirm('ยืนยันล้างข้อมูลทั้งหมด?')) {
-        assets = [...defaultAssets];
-        cashflows = [];
-        saveData();
-      }
     }
 
     function togglePrivacy() {
       isPrivate = !isPrivate;
-      document.getElementById('privacyBtn').innerText = isPrivate ? '🙈' : '👁️';
       document.querySelectorAll('.blur-target').forEach(el => {
         if (isPrivate) el.classList.add('blur-sm', 'select-none');
         else el.classList.remove('blur-sm', 'select-none');
       });
     }
 
+    // Cashflow Handlers
     function addCashflow(e) {
       e.preventDefault();
       const type = document.getElementById('cfType').value;
@@ -159,13 +160,10 @@
 
       if (!note || isNaN(amount)) return;
 
-      cashflows.unshift({
+      userData.cashflows.unshift({
         id: Date.now(),
-        type,
-        category,
-        note,
-        amount,
-        date: new Date().toLocaleDateString('th-TH', { month: 'short', day: 'numeric' })
+        type, category, note, amount,
+        date: new Date().toLocaleDateString('th-TH', { month: 'short', day: 'numeric', year: '2-digit' })
       });
 
       document.getElementById('cfNote').value = '';
@@ -174,19 +172,23 @@
     }
 
     function deleteCashflow(id) {
-      cashflows = cashflows.filter(c => c.id !== id);
+      userData.cashflows = userData.cashflows.filter(c => c.id !== id);
       saveData();
     }
 
+    // Asset Handlers
     function addAsset(e) {
       e.preventDefault();
       const name = document.getElementById('assetName').value.trim();
       const value = parseFloat(document.getElementById('assetValue').value);
       if (!name || isNaN(value)) return;
 
-      const existing = assets.find(a => a.name.toLowerCase() === name.toLowerCase());
-      if (existing) existing.value = value;
-      else assets.push({ id: Date.now(), name, value });
+      const existing = userData.assets.find(a => a.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.value = value;
+      } else {
+        userData.assets.push({ id: Date.now(), name, value });
+      }
 
       document.getElementById('assetName').value = '';
       document.getElementById('assetValue').value = '';
@@ -194,11 +196,67 @@
     }
 
     function deleteAsset(id) {
-      assets = assets.filter(a => a.id !== id);
+      userData.assets = userData.assets.filter(a => a.id !== id);
       saveData();
     }
 
+    // Export & Import Tools
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(userData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `wealth_backup_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        try {
+          const importedData = JSON.parse(event.target.result);
+          if (importedData.assets && importedData.cashflows) {
+            userData = importedData;
+            saveData();
+            alert("ดึงข้อมูลสำรองสำเร็จแล้ว!");
+          } else {
+            alert("รูปแบบไฟล์ไม่ถูกต้อง");
+          }
+        } catch (err) {
+          alert("เกิดข้อผิดพลาดในการอ่านไฟล์");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      if (userData.cashflows.length === 0) return alert("ไม่มีข้อมูลสำหรับส่งออก");
+      
+      let csvContent = "\uFEFFวันที่,ประเภท,หมวดหมู่,รายละเอียด,จำนวนเงิน\n";
+      userData.cashflows.forEach(c => {
+        const typeStr = c.type === 'income' ? 'รายรับ' : 'รายจ่าย';
+        csvContent += `"${c.date}","${typeStr}","${c.category}","${c.note.replace(/"/g, '""')}",${c.amount}\n`;
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `cashflow_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // UI Rendering
     function render() {
+      const assets = userData.assets || [];
+      const cashflows = userData.cashflows || [];
+
       const totalAssetsValue = assets.reduce((sum, a) => sum + a.value, 0);
       const totalIncome = cashflows.filter(c => c.type === 'income').reduce((sum, c) => sum + c.amount, 0);
       const totalExpense = cashflows.filter(c => c.type === 'expense').reduce((sum, c) => sum + c.amount, 0);
@@ -211,12 +269,12 @@
       document.getElementById('totalIncome').innerText = formatTHB(totalIncome);
       document.getElementById('totalExpense').innerText = formatTHB(totalExpense);
 
-      // Render Cashflow List
+      // Render Cashflows
       const cfContainer = document.getElementById('cashflowList');
       cfContainer.innerHTML = cashflows.length === 0 
-        ? `<p class="text-[11px] text-slate-600 text-center py-2">ยังไม่มีรายการบันทึกประจำวัน</p>`
+        ? `<p class="text-xs text-slate-600 text-center py-4">ยังไม่มีรายการบันทึกประจำวัน</p>`
         : cashflows.map(item => `
-          <div class="flex justify-between items-center bg-slate-950/60 px-2.5 py-2 rounded-xl text-xs border border-slate-800/80">
+          <div class="flex justify-between items-center bg-slate-950/60 px-3 py-2 rounded-xl text-xs border border-slate-800/80">
             <div class="flex items-center gap-2">
               <span class="text-[10px] px-1.5 py-0.5 rounded ${item.type === 'income' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${item.category}</span>
               <div>
@@ -226,29 +284,43 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="font-semibold blur-target ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${item.type === 'income' ? '+' : '-'}${formatTHB(item.amount)}</span>
-              <button onclick="deleteCashflow(${item.id})" class="text-slate-600 hover:text-rose-400 text-xs">✕</button>
+              <button onclick="deleteCashflow(${item.id})" class="text-slate-600 hover:text-rose-400 text-xs px-1">✕</button>
             </div>
           </div>
         `).join('');
 
-      // Render Asset List
+      // Render Assets
       const assetContainer = document.getElementById('assetList');
-      assetContainer.innerHTML = assets.map(item => `
-        <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80 text-xs">
-          <span class="font-medium text-slate-200">${item.name}</span>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold text-emerald-400 blur-target">${formatTHB(item.value)}</span>
-            <button onclick="deleteAsset(${item.id})" class="text-slate-600 hover:text-rose-400">✕</button>
+      assetContainer.innerHTML = assets.length === 0
+        ? `<p class="text-xs text-slate-600 text-center py-2">ยังไม่ได้เพิ่มสินทรัพย์</p>`
+        : assets.map(item => `
+          <div class="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 text-xs">
+            <span class="font-medium text-slate-200">${item.name}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-emerald-400 blur-target">${formatTHB(item.value)}</span>
+              <button onclick="deleteAsset(${item.id})" class="text-slate-600 hover:text-rose-400 px-1">✕</button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
 
-      renderChart();
+      renderChart(assets);
     }
 
-    function renderChart() {
+    function renderChart(assets) {
       const ctx = document.getElementById('portfolioChart').getContext('2d');
       if (chartInstance) chartInstance.destroy();
+
+      if (assets.length === 0) {
+        chartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['ไม่มีข้อมูล'],
+            datasets: [{ data: [1], backgroundColor: ['#1e293b'], borderWidth: 0 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '75%' }
+        });
+        return;
+      }
 
       chartInstance = new Chart(ctx, {
         type: 'doughnut',
@@ -256,7 +328,7 @@
           labels: assets.map(a => a.name),
           datasets: [{
             data: assets.map(a => a.value),
-            backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#ec4899'],
+            backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#ec4899', '#3b82f6'],
             borderWidth: 0
           }]
         },
@@ -269,7 +341,8 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', render);
+    // Initial Launch
+    render();
   </script>
 </body>
 </html>
