@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Personal Wealth & Goal Hub</title>
+  <title>Wealth & Goal Hub v2</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -14,90 +14,111 @@
     body { font-family: 'Kanit', sans-serif; -webkit-tap-highlight-color: transparent; }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen pb-12">
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-16">
 
-  <!-- Header Section -->
-  <header class="bg-slate-800 border-b border-slate-700 px-4 py-4 sticky top-0 z-50 flex justify-between items-center shadow-lg">
-    <div>
-      <h1 class="text-xl font-semibold text-emerald-400">Wealth Hub</h1>
-      <p class="text-xs text-slate-400">ระบบติดตามการเงินส่วนบุคคล</p>
+  <!-- Header -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3.5 sticky top-0 z-50 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">฿</div>
+      <div>
+        <h1 class="text-base font-semibold text-slate-100 leading-tight">Wealth Hub</h1>
+        <p class="text-[10px] text-slate-400">ภาพรวมสินทรัพย์ & เป้าหมายการเงิน</p>
+      </div>
     </div>
-    <button onclick="resetData()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-300 px-2.5 py-1.5 rounded-lg border border-slate-600 transition">
-      รีเซ็ตข้อมูล
+    <button onclick="resetData()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+      รีเซ็ต
     </button>
   </header>
 
-  <main class="max-w-md mx-auto p-4 space-y-5">
+  <main class="max-w-md mx-auto p-4 space-y-4">
 
-    <!-- Overall Summary Card -->
-    <section class="bg-gradient-to-br from-slate-800 to-slate-800/80 p-5 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden">
-      <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">มูลค่าสินทรัพย์รวมทั้งหมด</p>
-      <div class="text-3xl font-bold text-white mt-1 mb-3" id="totalNetWorth">฿0</div>
+    <!-- Net Worth Card -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-5 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
       
-      <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-700/60 text-xs">
-        <div>
-          <span class="text-slate-400">ลงทุนแล้ว:</span>
-          <p class="font-semibold text-slate-200" id="totalInvested">฿0</p>
+      <p class="text-xs text-slate-400">มูลค่าสินทรัพย์รวมทั้งหมด</p>
+      <div class="text-3xl font-bold text-emerald-400 mt-1 mb-4 tracking-tight" id="totalNetWorth">฿0</div>
+      
+      <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+        <div class="bg-slate-950/40 p-2.5 rounded-xl border border-slate-800/50">
+          <span class="text-slate-400 text-[11px]">พอร์ตการลงทุน</span>
+          <p class="font-semibold text-slate-200 mt-0.5" id="totalInvested">฿0</p>
         </div>
-        <div>
-          <span class="text-slate-400">เป้าหมายเงินออม:</span>
-          <p class="font-semibold text-emerald-400" id="totalGoalSavings">฿0</p>
+        <div class="bg-slate-950/40 p-2.5 rounded-xl border border-slate-800/50">
+          <span class="text-slate-400 text-[11px]">เงินออมตามเป้าหมาย</span>
+          <p class="font-semibold text-cyan-400 mt-0.5" id="totalGoalSavings">฿0</p>
         </div>
       </div>
     </section>
 
-    <!-- Investment Portfolio breakdown -->
-    <section class="bg-slate-800 p-4 rounded-2xl border border-slate-700 shadow-md">
-      <div class="flex justify-between items-center mb-3">
-        <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> พอร์ตการลงทุน (DCA/หุ้น/กองทุน)
+    <!-- Investment Portfolio -->
+    <section class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg">
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> พอร์ตการลงทุน (Investments)
         </h2>
       </div>
 
-      <!-- Donut Chart -->
-      <div class="w-40 h-40 mx-auto my-2">
+      <div class="w-36 h-36 mx-auto my-3">
         <canvas id="portfolioChart"></canvas>
       </div>
 
-      <!-- Asset List -->
-      <div id="assetList" class="space-y-2 mt-4">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="assetList" class="space-y-2"></div>
 
-      <!-- Add Asset Form -->
-      <form onsubmit="addAsset(event)" class="mt-4 pt-3 border-t border-slate-700 space-y-2">
+      <!-- Form Add/Update Asset -->
+      <form onsubmit="addAsset(event)" class="mt-4 pt-3 border-t border-slate-800 space-y-2">
         <div class="grid grid-cols-2 gap-2">
-          <input type="text" id="assetName" placeholder="ชื่อสินทรัพย์ (เช่น S&P500, Gold)" required class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-          <input type="number" id="assetValue" placeholder="มูลค่าปัจจุบัน (฿)" required class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <input type="text" id="assetName" placeholder="ชื่อสินทรัพย์ (เช่น S&P 500, Gold)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+          <input type="number" id="assetValue" placeholder="มูลค่าปัจจุบัน (฿)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
         </div>
-        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-medium py-2 rounded-lg text-xs transition shadow-md">
-          + เพิ่ม / อัปเดตสินทรัพย์
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-slate-950 font-medium py-2 rounded-xl text-xs transition shadow-md">
+          + อัปเดต / เพิ่มสินทรัพย์
         </button>
       </form>
     </section>
 
-    <!-- Short-term Savings Goals -->
-    <section class="bg-slate-800 p-4 rounded-2xl border border-slate-700 shadow-md">
-      <h2 class="text-sm font-semibold text-slate-200 mb-3 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-cyan-400"></span> เป้าหมายการเก็บเงิน
+    <!-- Savings Goals -->
+    <section class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg">
+      <h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span> เป้าหมายออมเงิน (Savings Goals)
       </h2>
 
-      <div id="goalList" class="space-y-3">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="goalList" class="space-y-3"></div>
 
-      <!-- Add Goal Form -->
-      <form onsubmit="addGoal(event)" class="mt-4 pt-3 border-t border-slate-700 space-y-2">
-        <input type="text" id="goalName" placeholder="ชื่อเป้าหมาย (เช่น มือถือใหม่, ทริปท่องเที่ยว)" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+      <!-- Form Add Goal -->
+      <form onsubmit="addGoal(event)" class="mt-4 pt-3 border-t border-slate-800 space-y-2">
+        <input type="text" id="goalName" placeholder="ชื่อเป้าหมาย (เช่น มือถือใหม่, ทริปท่องเที่ยว)" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
         <div class="grid grid-cols-2 gap-2">
-          <input type="number" id="goalTarget" placeholder="เป้าหมายทั้งหมด (฿)" required class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
-          <input type="number" id="goalCurrent" placeholder="เก็บได้แล้ว (฿)" required class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+          <input type="number" id="goalTarget" placeholder="เป้าหมายรวม (฿)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+          <input type="number" id="goalCurrent" placeholder="เงินสะสมตั้งต้น (฿)" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
         </div>
-        <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-medium py-2 rounded-lg text-xs transition shadow-md">
+        <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-600 active:scale-[0.98] text-slate-950 font-medium py-2 rounded-xl text-xs transition shadow-md">
           + เพิ่มเป้าหมายออมเงิน
         </button>
       </form>
+    </section>
+
+    <!-- Quick Transaction Log -->
+    <section class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg">
+      <h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span> บันทึกการเคลื่อนไหวล่าสุด
+      </h2>
+
+      <form onsubmit="addTransaction(event)" class="space-y-2 mb-3">
+        <div class="grid grid-cols-3 gap-2">
+          <select id="txType" class="bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+            <option value="dca">ฝาก/DCA</option>
+            <option value="withdraw">ถอนออก</option>
+          </select>
+          <input type="text" id="txNote" placeholder="รายการ (เช่น ซื้อเพิ่ม)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+          <input type="number" id="txAmount" placeholder="จำนวน (฿)" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-950 font-medium py-2 rounded-xl text-xs transition shadow-md">
+          + บันทึกรายการ
+        </button>
+      </form>
+
+      <div id="txList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
     </section>
 
   </main>
@@ -115,32 +136,34 @@
       { id: 2, name: 'งบประมาณท่องเที่ยว', current: 4000, target: 15000 }
     ];
 
-    // Load from LocalStorage or set defaults
-    let portfolio = JSON.parse(localStorage.getItem('wh_portfolio')) || defaultPortfolio;
-    let goals = JSON.parse(localStorage.getItem('wh_goals')) || defaultGoals;
+    let defaultTransactions = [];
+
+    // Local Storage Loading
+    let portfolio = JSON.parse(localStorage.getItem('wh_v2_portfolio')) || defaultPortfolio;
+    let goals = JSON.parse(localStorage.getItem('wh_v2_goals')) || defaultGoals;
+    let transactions = JSON.parse(localStorage.getItem('wh_v2_tx')) || defaultTransactions;
 
     let chartInstance = null;
 
-    // Helper: Format Currency
     const formatTHB = (val) => new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', maximumFractionDigits: 0 }).format(val);
 
-    // Save State
     function saveData() {
-      localStorage.setItem('wh_portfolio', JSON.stringify(portfolio));
-      localStorage.setItem('wh_goals', JSON.stringify(goals));
+      localStorage.setItem('wh_v2_portfolio', JSON.stringify(portfolio));
+      localStorage.setItem('wh_v2_goals', JSON.stringify(goals));
+      localStorage.setItem('wh_v2_tx', JSON.stringify(transactions));
       render();
     }
 
-    // Reset Data
     function resetData() {
-      if (confirm('คุณต้องการรีเซ็ตข้อมูลเป็นค่าเริ่มต้นใช่หรือไม่?')) {
+      if (confirm('ยืนยันล้างข้อมูลเพื่อกลับสู่ค่าเริ่มต้น?')) {
         portfolio = [...defaultPortfolio];
         goals = [...defaultGoals];
+        transactions = [];
         saveData();
       }
     }
 
-    // Portfolio Management
+    // Asset Functions
     function addAsset(e) {
       e.preventDefault();
       const name = document.getElementById('assetName').value.trim();
@@ -165,7 +188,7 @@
       saveData();
     }
 
-    // Goal Management
+    // Goal Functions
     function addGoal(e) {
       e.preventDefault();
       const name = document.getElementById('goalName').value.trim();
@@ -182,73 +205,123 @@
       saveData();
     }
 
+    function quickAddGoal(id, amount) {
+      const goal = goals.find(g => g.id === id);
+      if (goal) {
+        goal.current += amount;
+        saveData();
+      }
+    }
+
     function deleteGoal(id) {
       goals = goals.filter(g => g.id !== id);
       saveData();
     }
 
-    // Render Dashboard UI
+    // Transaction Functions
+    function addTransaction(e) {
+      e.preventDefault();
+      const type = document.getElementById('txType').value;
+      const note = document.getElementById('txNote').value.trim();
+      const amount = parseFloat(document.getElementById('txAmount').value);
+
+      if (!note || isNaN(amount)) return;
+
+      transactions.unshift({
+        id: Date.now(),
+        type,
+        note,
+        amount,
+        date: new Date().toLocaleDateString('th-TH', { month: 'short', day: 'numeric' })
+      });
+
+      document.getElementById('txNote').value = '';
+      document.getElementById('txAmount').value = '';
+      saveData();
+    }
+
+    function deleteTransaction(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      saveData();
+    }
+
+    // Main Render
     function render() {
-      // Calculators
       const totalInvested = portfolio.reduce((sum, item) => sum + item.value, 0);
       const totalGoalSavings = goals.reduce((sum, item) => sum + item.current, 0);
       const netWorth = totalInvested + totalGoalSavings;
 
-      // Update Top Summary
       document.getElementById('totalNetWorth').innerText = formatTHB(netWorth);
       document.getElementById('totalInvested').innerText = formatTHB(totalInvested);
       document.getElementById('totalGoalSavings').innerText = formatTHB(totalGoalSavings);
 
-      // Render Asset List
+      // Render Assets
       const assetListContainer = document.getElementById('assetList');
       assetListContainer.innerHTML = portfolio.map(item => `
-        <div class="flex justify-between items-center bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/50 text-xs">
+        <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80 text-xs">
           <div>
             <span class="font-medium text-slate-200">${item.name}</span>
-            <p class="text-[10px] text-slate-400">${((item.value / (totalInvested || 1)) * 100).toFixed(1)}% ของพอร์ต</p>
+            <p class="text-[10px] text-slate-500">${((item.value / (totalInvested || 1)) * 100).toFixed(1)}% ของพอร์ต</p>
           </div>
           <div class="flex items-center gap-2">
             <span class="font-semibold text-emerald-400">${formatTHB(item.value)}</span>
-            <button onclick="deleteAsset(${item.id})" class="text-slate-500 hover:text-rose-400 px-1">✕</button>
+            <button onclick="deleteAsset(${item.id})" class="text-slate-600 hover:text-rose-400 px-1">✕</button>
           </div>
         </div>
       `).join('');
 
-      // Render Goal List
+      // Render Goals
       const goalListContainer = document.getElementById('goalList');
       goalListContainer.innerHTML = goals.map(item => {
         const percent = Math.min(100, Math.round((item.current / (item.target || 1)) * 100));
         return `
-          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700/50 space-y-1.5 text-xs">
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 space-y-2 text-xs">
             <div class="flex justify-between items-center">
               <span class="font-medium text-slate-200">${item.name}</span>
-              <button onclick="deleteGoal(${item.id})" class="text-slate-500 hover:text-rose-400 px-1">✕</button>
+              <button onclick="deleteGoal(${item.id})" class="text-slate-600 hover:text-rose-400 px-1">✕</button>
             </div>
             <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
               <div class="bg-cyan-400 h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>${formatTHB(item.current)} / ${formatTHB(item.target)}</span>
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-slate-400">${formatTHB(item.current)} / ${formatTHB(item.target)}</span>
               <span class="text-cyan-400 font-semibold">${percent}%</span>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <button onclick="quickAddGoal(${item.id}, 500)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[10px] border border-slate-700">+500</button>
+              <button onclick="quickAddGoal(${item.id}, 1000)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[10px] border border-slate-700">+1,000</button>
             </div>
           </div>
         `;
       }).join('');
 
-      // Render Chart
+      // Render Transactions
+      const txListContainer = document.getElementById('txList');
+      txListContainer.innerHTML = transactions.length === 0 
+        ? `<p class="text-[11px] text-slate-600 text-center py-2">ยังไม่มีประวัติรายการ</p>`
+        : transactions.map(item => `
+          <div class="flex justify-between items-center bg-slate-950/40 px-2.5 py-1.5 rounded-lg text-[11px] border border-slate-800/40">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${item.type === 'dca' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${item.type === 'dca' ? 'ฝาก' : 'ถอน'}</span>
+              <span class="text-slate-300">${item.note}</span>
+              <span class="text-slate-500 text-[9px]">${item.date}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-medium ${item.type === 'dca' ? 'text-emerald-400' : 'text-rose-400'}">${item.type === 'dca' ? '+' : '-'}${formatTHB(item.amount)}</span>
+              <button onclick="deleteTransaction(${item.id})" class="text-slate-600 hover:text-rose-400">✕</button>
+            </div>
+          </div>
+        `).join('');
+
       renderChart();
     }
 
-    // Render Chart.js
     function renderChart() {
       const ctx = document.getElementById('portfolioChart').getContext('2d');
-      
       const labels = portfolio.map(p => p.name);
       const data = portfolio.map(p => p.value);
 
-      if (chartInstance) {
-        chartInstance.destroy();
-      }
+      if (chartInstance) chartInstance.destroy();
 
       chartInstance = new Chart(ctx, {
         type: 'doughnut',
@@ -263,15 +336,12 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          cutout: '70%'
+          plugins: { legend: { display: false } },
+          cutout: '72%'
         }
       });
     }
 
-    // Initial App Load
     document.addEventListener('DOMContentLoaded', render);
   </script>
 </body>
